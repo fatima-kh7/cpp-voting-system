@@ -1,0 +1,22 @@
+.gitignore
+
+```gitignore
+# Ignore build files
+*.exe
+*.out
+*.obj
+*.dll
+*.pdb
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE/editor files
+.vscode/
+*.code-workspace
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates

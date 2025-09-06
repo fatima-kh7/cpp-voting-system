@@ -1,0 +1,284 @@
+#include <iostream>
+#include <string>
+#include <windows.h>
+#include <limits>
+
+using namespace std;
+
+void clearinputbuffer() {
+    while (cin.get() != '\n');
+}
+
+class node {
+private:
+    string name;
+    int identity;
+    int age;
+public:
+    node* next;
+    node* prev;
+
+    node() {
+        name = " ";
+        identity = 0;
+        age = 0;
+        next = NULL;
+        prev = NULL;
+    }
+
+    void input() {
+        cout << "Enter Name  : ";
+        cin >> name;
+        cout << "Enter ID    : ";
+        cin >> identity;
+        cout << "Enter Age: ";
+        cin >> age;
+    }
+
+    int returnage() {
+        return age;
+    }
+
+    int getidentity() {
+        return identity;
+    }
+};
+
+class NODE {
+private:
+    string Name;
+    int ID;
+    int vc;
+public:
+    NODE* Next;
+    NODE* Prev;
+
+    NODE(string n, int i) {
+        Name = n;
+        ID = i;
+        vc = 0;
+        Next = NULL;
+        Prev = NULL;
+    }
+
+    string getname() {
+        return Name;
+    }
+
+    void setvc() {
+        vc = vc + 1;
+    }
+
+    int getvotes() {
+        return vc;
+    }
+
+    int getID() {
+        return ID;
+    }
+
+    void display_candidate() {
+        cout << "       " << "____________________________" << endl;
+        cout << "       " << "|" << "    |               " << " |    |" << endl;
+        cout << "       " << "|" << "Prev" << "|" << "     " << Name << "      |" << "Next" << "|" << endl;
+        cout << "       " << "|" << "    |               " << " |    |" << endl;
+        cout << "       " << "____________________________" << endl;
+        cout << endl;
+    }
+
+    void displaysymbols(string N) {
+        if (N == "HAMZA") {
+            cout << endl << endl;
+            cout << "       " << "____________________________" << endl;
+            cout << "       " << "|" << "    |       *       " << " |    |" << endl;
+            cout << "       " << "|" << "    |      ***      " << " |    |" << endl;
+            cout << "       " << "|" << "    |     *****     " << " |    |" << endl;
+        }
+        else if (N == "ANZAL") {
+            cout << endl << endl;
+            cout << "       " << "____________________________" << endl;
+            cout << "       " << "|" << "    |       *       " << " |    |" << endl;
+            cout << "       " << "|" << "    |     *   *     " << " |    |" << endl;
+            cout << "       " << "|" << "    |       *       " << " |    |" << endl;
+        }
+        else if (N == "BABAR") {
+            cout << endl << endl;
+            cout << "       " << "____________________________" << endl;
+            cout << "       " << "|" << "    |     * * *     " << " |    |" << endl;
+            cout << "       " << "|" << "    |     * * *     " << " |    |" << endl;
+            cout << "       " << "|" << "    |     * * *     " << " |    |" << endl;
+        }
+        else if (N == "FAIZA") {
+            cout << endl << endl;
+            cout << "       " << "____________________________" << endl;
+            cout << "       " << "|" << "    |     * * * *   " << " |    |" << endl;
+            cout << "       " << "|" << "    |     * * * *   " << " |    |" << endl;
+        }
+        else if (N == "AAYAN") {
+            cout << endl << endl;
+            cout << "       " << "____________________________" << endl;
+            cout << "       " << "|" << "    |      ***      " << " |    |" << endl;
+            cout << "       " << "|" << "    |     *   *     " << " |    |" << endl;
+            cout << "       " << "|" << "    |      ***      " << " |    |" << endl;
+        }
+    }
+};
+
+class candidate {
+    NODE* Head;
+public:
+    candidate() {
+        Head = NULL;
+    }
+
+    void insert_Pcandidate(string n, int i) {
+        NODE* newnode = new NODE(n, i);
+        if (Head == NULL) {
+            Head = newnode;
+        }
+        else {
+            newnode->Next = Head;
+            Head->Prev = newnode;
+            newnode->Prev = NULL;
+            Head = newnode;
+        }
+    }
+
+    void display_graphics(node* c) {
+        NODE* dptr = Head;
+        while (dptr != NULL) {
+            system("cls");
+            dptr->displaysymbols(dptr->getname());
+            dptr->display_candidate();
+            AllocConsole();
+
+            if (GetAsyncKeyState(VK_LEFT)) {
+                if (dptr->Prev == NULL) {
+                    if ((MessageBox(FindWindowA("ConsoleWindowClass", NULL), "-! NO CANDIDATE AVAILABLE !- ", "WARNING!!", MB_ICONHAND | MB_SYSTEMMODAL))) {}
+                    Sleep(110);
+                }
+                else {
+                    dptr = dptr->Prev;
+                }
+            }
+
+            else if (GetAsyncKeyState(VK_RIGHT)) {
+                if (dptr->Next == NULL) {
+                    if (MessageBox(FindWindowA("ConsoleWindowClass", NULL), "-! NO CANDIDATE AVAILABLE !- ", "WARNING!!", MB_ICONHAND | MB_SYSTEMMODAL)) {}
+                    Sleep(110);
+                }
+                else {
+                    dptr = dptr->Next;
+                }
+            }
+
+            if (GetAsyncKeyState(VK_RETURN)) {
+                if (MessageBox(FindWindowA("ConsoleWindowClass", NULL), "-! ARE YOU SURE YOU WANT TO VOTE  !- ", "ATTENTION!!", MB_OKCANCEL | MB_ICONHAND | MB_SYSTEMMODAL) == IDOK) {
+                    dptr->setvc();
+                    (MessageBox(FindWindowA("ConsoleWindowClass", NULL), "-! VOTE CASTED   !- ", "ATTENTION!!", MB_ICONHAND | MB_SYSTEMMODAL));
+                    break;
+                }
+            }
+            Sleep(225);
+        }
+    }
+
+    bool validatevoter(node* a) {
+        node* sptr = a->next;
+        while (sptr != NULL) {
+            if (sptr->getidentity() == a->getidentity()) {
+                return false;
+            }
+            sptr = sptr->next;
+        }
+        return true;
+    }
+
+    void votedisplay() {
+        NODE* displayptr = Head;
+        cout << "______________" << endl;
+        while (displayptr != NULL) {
+            cout << "| " << displayptr->getname() << " | " << displayptr->getvotes() << "  |" << endl;
+            displayptr = displayptr->Next;
+        }
+        cout << "______________";
+    }
+};
+
+class Voter {
+private:
+    node* tail;
+    node* head;
+public:
+    Voter() {
+        tail = NULL;
+        head = NULL;
+    }
+
+    void insertnode(candidate C) {
+        node* n = new node;
+        n->input();
+
+        if (n->returnage() < 18) {
+            AllocConsole();
+            MessageBox(FindWindowA("ConsoleWindowClass", NULL), "AGE SHOULD BE > or = 18 ", "WARNING!!", MB_ICONHAND | MB_SYSTEMMODAL);
+            delete n;
+        }
+        else {
+            if (head == NULL) {
+                head = n;
+                tail = n;
+                n->prev = NULL;
+                n->next = NULL;
+            }
+            else {
+                n->next = head;
+                n->prev = NULL;
+                head->prev = n;
+                head = n;
+            }
+            if (C.validatevoter(head) == true) {
+                AllocConsole();
+                if (MessageBox(FindWindowA("ConsoleWindowClass", NULL), "-! REGISTERED AS A VOTER !- ", "ATTENTION !!", MB_ICONHAND | MB_SYSTEMMODAL) == IDOK) {
+                    system("cls");
+                }
+                C.display_graphics(n);
+            }
+            else {
+                MessageBox(FindWindowA("ConsoleWindowClass", NULL), "-! CANT VOTE AGAIN  !- ", "WARNING!!", MB_ICONHAND | MB_SYSTEMMODAL);
+            }
+        }
+    }
+};
+
+int main() {
+    candidate C;
+    Voter v;
+    int opt = 0;
+
+    C.insert_Pcandidate("AAYAN", 1);
+    C.insert_Pcandidate("ANZAL", 2);
+    C.insert_Pcandidate("BABAR", 3);
+    C.insert_Pcandidate("FAIZA", 4);
+    C.insert_Pcandidate("HAMZA", 5);
+
+    do {
+        cout << endl;
+        cout << "						 		WELCOME " << endl;
+        cout << "						Enter 1 to register as a user." << endl;
+        cout << "						Enter 2 to see results." << endl;
+        cout << "						Enter 3 to end voting session." << endl;
+        cout << "			Enter choice:";
+        cin >> opt;
+        clearinputbuffer();
+
+        if (opt == 1) {
+            v.insertnode(C);
+        }
+        if (opt == 2) {
+            C.votedisplay();
+        }
+    } while (opt != 3);
+
+    return 0;
+}
